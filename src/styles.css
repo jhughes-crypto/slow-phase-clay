@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Warm ceramic base */
+  --color-bg: #f6f1ea;
+  --color-bg-warm: #efe6db;
+  --color-surface: #fffcf8;
+  --color-surface-2: #f3ebe2;
+  --color-ink: #2a211c;
+  --color-ink-soft: #5c4f46;
+  --color-muted: #8a7b70;
+  --color-border: #e2d6c8;
+  --color-border-strong: #cfc0ae;
+
+  /* Warm clay (secondary brand — labels, soft accents) */
+  --color-clay: #9a6b4f;
+  --color-clay-deep: #7a513a;
+  --color-clay-soft: #c49a7a;
+
+  /* Contrast accent — bright blue-green */
+  --color-accent: #12c4b0;
+  --color-accent-deep: #0a9a8a;
+  --color-accent-soft: #d2faf4;
+  --color-accent-fg: #042f2c;
+
+  --color-sage: #6b7f6a;
+  --color-blush: #c9897a;
+  --color-danger: #a63d3d;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(42 33 28 / 0.04), 0 8px 24px rgb(42 33 28 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(42 33 28 / 0.05), 0 16px 40px rgb(42 33 28 / 0.1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 36%, transparent);
+    color: var(--color-ink);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-lift {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-ink) 4%, transparent) 0.6px,
+      transparent 0.6px
+    );
+    background-size: 3px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
